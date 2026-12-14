@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python run_all.py
 ```
 
-Do not use Python's -O flag (the certificates depend on assertions). The two basic scripts, verify_witness.py and verify_ordered_filter.py, use only the standard library. The extended script generates the three exact JSON certificates in the repository directory; numerical scripts generate CSV/JSON data for the two examples. The optional historical checks use unittest. The Actions workflow independently runs the suite and makes the generated files available as a downloadable workflow artifact when successful.
+Do not use Python's -O flag (the certificates depend on assertions). The two basic scripts, verify_witness.py and verify_ordered_filter.py, use only the standard library. The permanent [certificates/](certificates/) directory contains the three verified exact JSON records. The extended script regenerates them in the repository directory; numerical scripts generate CSV/JSON data for the two examples. The optional historical checks use unittest. The Actions workflow independently runs the suite and makes the generated files available as a downloadable workflow artifact when successful.
 
 Read [AUDIT_GUIDE.md](AUDIT_GUIDE.md) for the correspondence between manuscript claims and code, and [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md) for the major discoveries. [PROVENANCE.json](PROVENANCE.json) records the source-blob identifiers of the selected archived scripts. This is a curated reproducibility package, not a log of every trial. No AI service is needed to reproduce the computations.
 
