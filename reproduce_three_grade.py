@@ -22,13 +22,16 @@ with (OUT/'three_grade_roots.csv').open('w',newline='') as out:
     for j,(lo,hi) in enumerate(positive):
         rr=s.N((lo+hi)/2,30)
         w.writerow([str(rr),str(s.N(s.log(rr,10),16)), 'sink' if j%2==0 else 'unstable'])
-t=np.linspace(-34.5,1,751)
-rates=10**t
-z=np.array([rates/(rates+0.05),0.05*rates/((rates+0.05)*(rates+1e-8)),0.05e-8/((rates+0.05)*(rates+1e-8))])
-u=np.array([float(x*y) for x,y in zip(p,f)])@z
-v=np.array([float(x) for x in p])@z
-recruitment=u*u/v
-residual=(recruitment-rates)/(recruitment+rates)
+centers=[float(s.log((lo+hi)/2,10)) for lo,hi in positive]
+t=np.unique(np.concatenate([np.linspace(-34.5,1,751)]+[np.linspace(c-.25,c+.25,101) for c in centers]))
+def curve(t):
+    rates=10**t
+    z=np.array([rates/(rates+0.05),0.05*rates/((rates+0.05)*(rates+1e-8)),0.05e-8/((rates+0.05)*(rates+1e-8))])
+    u=np.array([float(x*y) for x,y in zip(p,f)])@z
+    v=np.array([float(x) for x in p])@z
+    recruitment=u*u/v
+    return (recruitment-rates)/(recruitment+rates)
+residual=curve(t)
 with (OUT/'three_grade_curve.csv').open('w',newline='') as out:
     w=csv.writer(out); w.writerow(['log10_r','normalized_residual']); w.writerows(zip(t,residual))
 # If the matching manuscript is supplied, compare all embedded plotted coordinates.
@@ -37,7 +40,7 @@ if source.exists():
     import re
     block=source.read_text().split(r'\addplot[black,very thick] coordinates {')[-1].split('};',1)[0]
     points=np.array([(float(x),float(y)) for x,y in re.findall(r'\(([-\d.]+),([-\d.]+)\)',block)])
-    assert points.shape==(len(t),2)
-    assert np.max(np.abs(points[:,0]-t))<1e-6
-    assert np.max(np.abs(points[:,1]-residual))<1e-7
+    assert len(points)>0 and np.max(np.abs(points[:,1]-curve(points[:,0])))<1e-7
+    marks=re.findall(r'\\addplot\[only marks[^\n]*coordinates \{\(([-\d.]+),0\)\};',source.read_text())
+    assert len(marks)==5 and np.max(np.abs(np.array([float(v) for v in marks])-centers))<1e-6
 print('Three-grade numerical figure data generated.')
