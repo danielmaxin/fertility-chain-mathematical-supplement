@@ -1,0 +1,37 @@
+{
+  "description": "Git blob identifiers of selected archived research files, not a link to the private repository. Numerical script's optional manuscript check now targets v10.",
+  "sources": [
+    {
+      "path": "verify_ordered_filter.py",
+      "source_blob": "3ccadf6f566649de1ecacbdc9fffa4de78bbcd57"
+    },
+    {
+      "path": "verify_witness.py",
+      "source_blob": "715b01c4732d1fd3e6140cf327e81ec447599acd"
+    },
+    {
+      "path": "verify_exact_certificates.py",
+      "source_blob": "4e165867ee9d0913402381827e6400c0d8ff135a"
+    },
+    {
+      "path": "requirements.txt",
+      "source_blob": "437c9e77b728b249cb22300ff3997750e1ee4c4f"
+    },
+    {
+      "path": "reproduce_pest_example.py",
+      "source_blob": "975557f34507d74b01f723b9b89a5af994b372bc"
+    },
+    {
+      "path": "discovery/test_experiment_005.py",
+      "source_blob": "b26f3e99e376d6f69ddad4fd4b1058e9480e84f1"
+    },
+    {
+      "path": "discovery/test_experiment_006_final.py",
+      "source_blob": "ea19ab9800e0846bf7dd9af56504fdbfa538b5c5"
+    },
+    {
+      "path": "discovery/test_experiment_007.py",
+      "source_blob": "b4da7f139cc8ec2fc636816add00039a93cb3e91"
+    }
+  ]
+}

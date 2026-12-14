@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this supplement, please cite the monograph and the repository commit."
+title: "Fertility-Structured Population Models: mathematical supplement"
+authors:
+  - family-names: Maxin
+    given-names: Daniel
+version: "1.0"
+repository-code: "https://github.com/danielmaxin/fertility-chain-mathematical-supplement"
+type: software
